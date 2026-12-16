@@ -149,7 +149,7 @@ export function AppCabinetLayout({ children }: { children: React.ReactNode }) {
 
 ## Settings layout
 
-`SettingsLayout` requires sections with ids **`theme`** and **`language`**
+`SettingsLayout` requires a section with id **`theme`**. Other sections (`language`, wallet, notifications, …) are product-optional.
 (enforced in non-production via `assertRequiredSettingsSections`). Product-specific
 sections (profile, notifications, etc.) are appended by the app.
 
@@ -170,9 +170,10 @@ import { SettingsLayout } from "@nexum-io/design-system";
 </SettingsLayout>
 ```
 
-Theme and language panels should call the same `writeCabinetTheme` /
-`writeCabinetLocale` helpers (or controlled state lifted to the cabinet root) so
-topbar controls and Settings stay aligned.
+Theme panels should call the same `writeCabinetTheme` helper (or controlled
+state lifted to the cabinet root) so topbar controls and Settings stay aligned.
+When a product exposes language in Settings, keep it in sync with
+`writeCabinetLocale` the same way.
 
 ## Nav badges
 
