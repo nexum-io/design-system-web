@@ -149,7 +149,7 @@ export function AppCabinetLayout({ children }: { children: React.ReactNode }) {
 
 ## Settings layout
 
-`SettingsLayout` requires sections with ids **`theme`** and **`language`**
+`SettingsLayout` requires a section with id **`theme`**. Other sections (`language`, wallet, notifications, …) are product-optional.
 (enforced in non-production via `assertRequiredSettingsSections`). Product-specific
 sections (profile, notifications, etc.) are appended by the app.
 
@@ -170,9 +170,10 @@ import { SettingsLayout } from "@nexum-io/design-system";
 </SettingsLayout>
 ```
 
-Theme and language panels should call the same `writeCabinetTheme` /
-`writeCabinetLocale` helpers (or controlled state lifted to the cabinet root) so
-topbar controls and Settings stay aligned.
+Theme panels should call the same `writeCabinetTheme` helper (or controlled
+state lifted to the cabinet root) so topbar controls and Settings stay aligned.
+When a product exposes language in Settings, keep it in sync with
+`writeCabinetLocale` the same way.
 
 ## Nav badges
 
@@ -230,6 +231,6 @@ keeps its own `pb-[calc(5rem+env(safe-area-inset-bottom))]` reserve.
 - [ ] Sync theme/locale via persistence helpers + app providers
 - [ ] Move org UI to `orgSlot` (business/heth) or omit (escrow)
 - [ ] Use `CabinetSheet` / `SigningSheet` for right-panel flows
-- [ ] Settings routes use `SettingsLayout` with required theme + language sections
+- [ ] Settings routes use `SettingsLayout` with required `theme` section
 
 Spec: [`docs/superpowers/specs/2026-08-02-unified-cabinet-shell-design.md`](./superpowers/specs/2026-08-02-unified-cabinet-shell-design.md)
