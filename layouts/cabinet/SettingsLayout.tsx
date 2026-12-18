@@ -20,12 +20,9 @@ export function assertRequiredSettingsSections(sections: SettingsSection[]): voi
     return;
   }
 
-  const sectionIds = new Set(sections.map((section) => section.id));
   // Theme is the only required Settings section. Language / wallet / notifications are product-optional (DEV-3143).
-  const missingIds = ['theme'].filter((id) => !sectionIds.has(id));
-
-  if (missingIds.length > 0) {
-    throw new Error(`SettingsLayout requires sections with ids: ${missingIds.join(', ')}`);
+  if (!sections.some((section) => section.id === 'theme')) {
+    throw new Error('SettingsLayout requires a section with id: theme');
   }
 }
 
