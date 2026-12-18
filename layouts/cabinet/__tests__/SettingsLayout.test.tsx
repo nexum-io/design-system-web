@@ -12,10 +12,16 @@ function TestLink({ to, children, ...props }: { to: string; children: ReactNode;
 }
 
 describe('SettingsLayout', () => {
-  it('requires theme and language section ids', () => {
+  it('requires theme section id', () => {
     expect(() =>
       assertRequiredSettingsSections([{ id: 'wallet', label: 'Wallet', href: '/settings/wallet' }]),
     ).toThrow(/theme/);
+  });
+
+  it('does not require language section id', () => {
+    expect(() =>
+      assertRequiredSettingsSections([{ id: 'theme', label: 'Theme', href: '/settings/theme' }]),
+    ).not.toThrow();
   });
 
   it('does not throw in production when required sections are missing', () => {
