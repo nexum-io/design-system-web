@@ -7,7 +7,7 @@ Workspace rules: [`../../AGENTS.md`](../../AGENTS.md).
 ## Verify
 
 ```bash
-npm run ci:check
+npm ci --ignore-scripts && npm run check && npm run ci:check
 ```
 
 ## Cross-cutting

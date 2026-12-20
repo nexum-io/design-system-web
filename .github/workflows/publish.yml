@@ -22,7 +22,8 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@nexum-io'
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      - run: npm run check
       - run: npm run build
       - run: npm publish
         env:
