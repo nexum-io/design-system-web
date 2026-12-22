@@ -7,8 +7,12 @@ Workspace rules: [`../../AGENTS.md`](../../AGENTS.md).
 ## Verify
 
 ```bash
-npm run ci:check
+npm ci --ignore-scripts && npm run ci:check
 ```
+
+`ci:check` runs token `check`, typecheck, and tests. Use `--ignore-scripts` so `prepare` does not rewrite generated tokens before `check`.
+
+Publish path: `.github/workflows/release.yml` on `develop` only. GitHub Environment `package-publish` is not created by agents; until an owner adds it, the release job is fail-closed to `refs/heads/develop`.
 
 ## Cross-cutting
 
