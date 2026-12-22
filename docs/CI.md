@@ -7,12 +7,12 @@ Platform CI contract: [escrow-docs CI_CONTRACT.md](https://github.com/nexum-io/e
 | Trigger | Workflow | Jobs |
 |---------|----------|------|
 | Push or PR → `develop`, `main` | `ci.yml` | `verify` |
-| Push tag `v*` or `workflow_dispatch` | `publish.yml` | `publish` |
-| Push → `develop`, `main` | `release.yml` | `Version & Publish` (job id `release`) |
+| Push → `develop` | `release.yml` | `Version & Publish` (job id `release`) |
 | PR opened, edited, reopened or synchronized (any base) | `commit-identity-gate.yml` | `identity-gate` |
+| PR opened, edited, reopened or synchronized (any base) | `linear-naming-gate.yml` | `naming-gate` |
 
 `verify` uses Node 22: `npm ci`, `npm run check`, `typecheck`, `test`, `build`, `build-storybook`.
-`publish` and `release.yml` publish `@nexum-io` packages to GitHub Packages with `GITHUB_TOKEN`.
+`release.yml` refuses any ref but `refs/heads/develop`, runs `npm run ci:check`, then `changesets/action` v1.9.0: with pending changesets it updates the Version Packages PR (`changeset-release/develop`); after that PR is merged it publishes `@nexum-io` packages to GitHub Packages with `GITHUB_TOKEN`.
 
 ## Required check names
 
@@ -20,26 +20,27 @@ Platform CI contract: [escrow-docs CI_CONTRACT.md](https://github.com/nexum-io/e
 |------------|--------|-----------------------|
 | `identity-gate` | `commit-identity-gate.yml` | yes (ruleset `develop-identity-gate`) |
 | `verify` | `ci.yml` | no |
-| `publish` | `publish.yml` (tag / dispatch only) | no |
+| `naming-gate` | `linear-naming-gate.yml` | no |
 | `Version & Publish` | `release.yml` (push only) | no |
 
 Rulesets are GitHub settings, not YAML; re-check them in the repo settings before relying on this table.
 
 ## GitHub Environment protection
 
-No GitHub Environments. The repo is public, so Environment required reviewers are available on any plan, but none are configured. **Production Environment approval is not configured** unless a later GitHub settings change is verified outside YAML. Linear naming-gate is the remaining Linear branch convention where that workflow exists. Deploy does not wait on Linear issue status (DEV-2543 / DEV-2546). This repo has no naming-gate workflow on current `origin/develop`.
+No GitHub Environments. The repo is public, so Environment required reviewers are available on any plan, but none are configured. **Production Environment approval is not configured** unless a later GitHub settings change is verified outside YAML. `release.yml` expects an owner-created `package-publish` Environment (develop-only branch policy); until then the job is fail-closed to `refs/heads/develop`. Deploy does not wait on Linear issue status (DEV-2543 / DEV-2546).
 
 ## Secrets and variables
 
 | Name | Type | Used by |
 |------|------|---------|
-| `GITHUB_TOKEN` | secret (Actions-provided) | `publish`, `release` |
+| `GITHUB_TOKEN` | secret (Actions-provided) | `release` |
 
 No repository secrets or variables are named in YAML beyond `GITHUB_TOKEN`.
 
 ## Documented deviations
 
 - Quality job name is `verify`, not `quality`.
-- No `linear-naming-gate.yml` on current `origin/develop`.
-- Package release is push-triggered Changesets on `develop`/`main`, not a DigitalOcean/Vercel deploy.
-- `release.yml` pins `changesets/action` v2 (the comment says `# v1`) and passes v1 inputs (`version`, `publish`, `commit`, `title`). Action v2 needs Changesets CLI v3; this repo uses CLI v2. Every `Version & Publish` run on `develop` since 2026-11-15 fails at that step, so pushes neither open a Version Packages PR nor publish.
+- Package release is push-triggered Changesets on `develop`, not a DigitalOcean/Vercel deploy.
+- `changesets/action` stays on v1 (v1.9.0) while the repo uses Changesets CLI v2; Dependabot ignores its major updates (DEV-3384).
+- GitHub Actions is not permitted to create pull requests in this org, so `changesets/action` cannot open the Version Packages PR itself. Open it once by hand from `changeset-release/develop`; later Release runs update the existing PR.
+- `naming-gate` fails on `changeset-release/*` until the bootstrap exempt list includes it (DEV-3385); it is not a required check.
