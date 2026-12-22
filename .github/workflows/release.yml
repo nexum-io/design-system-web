@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - develop
-      - main
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -17,7 +16,18 @@ jobs:
   release:
     name: Version & Publish
     runs-on: ubuntu-latest
+    # GitHub Environment `package-publish` does not exist on this repo.
+    # Agents must not create Environments. Until an owner creates
+    # `package-publish` (develop-only branch policy), this job is fail-closed
+    # to refs/heads/develop.
     steps:
+      - name: Guard publish ref
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/develop" ]; then
+            echo "Refusing to version or publish from ${GITHUB_REF}. Only refs/heads/develop is allowed."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -29,10 +39,10 @@ jobs:
           scope: '@nexum-io'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
-      - name: Verify token sync + typecheck
-        run: npm run check && npm run typecheck
+      - name: Quality gate (tokens, typecheck, tests)
+        run: npm run ci:check
 
       - name: Create release PR or publish
         # changesets/action v2 requires Changesets CLI v3; this repo is on CLI v2.
