@@ -29,7 +29,7 @@ jobs:
           LINEAR_BRANCH="^(${TYPES})_[A-Z]{2,10}-[0-9]+_[a-z0-9]+(_[a-z0-9]+)*$"
           # Fallback slug matches create-agent-worktree.sh slug_ok: [A-Za-z0-9][A-Za-z0-9._-]*
           FALLBACK_BRANCH="^(ai/(${TYPES})/[A-Za-z0-9][A-Za-z0-9._-]*|feature/[A-Za-z0-9][A-Za-z0-9._-]*)$"
-          EXEMPT='^(develop|main|master|release/.+|ai/release/.+|dependabot/.+|renovate/.+|hotfix/.+|revert-.+|patch-[0-9]+)$'
+          EXEMPT='^(develop|main|master|release/.+|ai/release/.+|dependabot/.+|renovate/.+|hotfix/.+|revert-.+|patch-[0-9]+|changeset-release/.+)$'
           TITLE_RE='^[A-Z]{2,10}-[0-9]+: .+'
           MAGIC='(close[sd]?|fix(e[sd])?|resolve[sd]?|ref|refs|references|related to|part of|contributes to|towards)'
 
