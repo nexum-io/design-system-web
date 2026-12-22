@@ -43,4 +43,4 @@ No repository secrets or variables are named in YAML beyond `GITHUB_TOKEN`.
 - Package release is push-triggered Changesets on `develop`, not a DigitalOcean/Vercel deploy.
 - `changesets/action` stays on v1 (v1.9.0) while the repo uses Changesets CLI v2; Dependabot ignores its major updates (DEV-3384).
 - GitHub Actions is not permitted to create pull requests in this org, so `changesets/action` cannot open the Version Packages PR itself. Open it once by hand from `changeset-release/develop`; later Release runs update the existing PR.
-- `naming-gate` fails on `changeset-release/*` until the bootstrap exempt list includes it (DEV-3385); it is not a required check.
+- `naming-gate` exempts `changeset-release/*`, so the Version Packages PR passes without a Linear ID (DEV-3385).
