@@ -83,7 +83,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
     "test": "vitest run",
-    "ci:check": "npm run typecheck && npm test",
+    "ci:check": "npm run check && npm run typecheck && npm test",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",

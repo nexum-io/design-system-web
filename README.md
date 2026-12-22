@@ -109,7 +109,7 @@ npm run changeset          # describe your change (patch/minor/major)
 # merge Version Packages PR → tag + publish to GitHub Packages
 ```
 
-Publishing is automated by `.github/workflows/release.yml` using `changesets/action`.
+Publishing is automated by `.github/workflows/release.yml` on `develop` using `changesets/action`, after token `check`, typecheck, and tests.
 
 ## Peer dependencies
 
