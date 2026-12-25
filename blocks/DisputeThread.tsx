@@ -52,6 +52,11 @@ export interface DisputeThreadProps {
   sending?: boolean;
   disabled?: boolean;
   error?: string | null;
+  /**
+   * Id of an element that describes the composer, such as a note saying why it is
+   * disabled. Set as `aria-describedby` on the message field and its buttons.
+   */
+  composerDescriptionId?: string;
   onSend: (input: ThreadSendInput) => void | Promise<void>;
   accept?: string;
   maxFiles?: number;
@@ -65,6 +70,7 @@ export function DisputeThread({
   sending = false,
   disabled = false,
   error,
+  composerDescriptionId,
   onSend,
   accept = "image/*,.pdf",
   maxFiles = 6,
@@ -144,6 +150,7 @@ export function DisputeThread({
           size="icon"
           aria-label={labels.attach ?? "Attach files"}
           aria-pressed={showDropzone}
+          aria-describedby={composerDescriptionId}
           disabled={sending || disabled}
           onClick={() => setShowDropzone((prev) => !prev)}
           className={cx("shrink-0", (showDropzone || files.length > 0) && "text-primary")}
@@ -160,11 +167,14 @@ export function DisputeThread({
             }
           }}
           placeholder={labels.inputPlaceholder}
+          aria-describedby={composerDescriptionId}
           disabled={sending || disabled}
           rows={1}
           className="min-h-9 flex-1 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
         />
-        <Button type="button" size="icon" aria-label={labels.send} disabled={!canSend} onClick={submit} className="shrink-0">
+        <Button type="button" size="icon" aria-label={labels.send}
+          aria-describedby={composerDescriptionId}
+          disabled={!canSend} onClick={submit} className="shrink-0">
           <Send className="size-4" />
         </Button>
       </div>

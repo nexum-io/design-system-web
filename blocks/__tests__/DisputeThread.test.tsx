@@ -59,3 +59,24 @@ describe("DisputeThread attachments", () => {
     expect(screen.queryByText("c.pdf")).not.toBeInTheDocument();
   });
 });
+
+describe("DisputeThread composer description", () => {
+  it("links the message field and its buttons to the element that describes the composer", () => {
+    render(
+      <>
+        <DisputeThread messages={[]} labels={labels} onSend={vi.fn()} disabled composerDescriptionId="composer-hint" />
+        <p id="composer-hint">This dispute is closed.</p>
+      </>,
+    );
+
+    expect(screen.getByPlaceholderText("Write a message")).toHaveAccessibleDescription("This dispute is closed.");
+    expect(screen.getByRole("button", { name: "Attach files" })).toHaveAccessibleDescription("This dispute is closed.");
+    expect(screen.getByRole("button", { name: "Send" })).toHaveAccessibleDescription("This dispute is closed.");
+  });
+
+  it("adds no description when none is given", () => {
+    render(<DisputeThread messages={[]} labels={labels} onSend={vi.fn()} />);
+
+    expect(screen.getByPlaceholderText("Write a message")).not.toHaveAttribute("aria-describedby");
+  });
+});
