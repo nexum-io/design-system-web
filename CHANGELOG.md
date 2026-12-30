@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- 57b95cf: DisputeThread: new `composerDescriptionId` prop sets `aria-describedby` on the message field and its attach and send buttons, so screen readers read a note such as why the composer is disabled.
+
 ## 0.4.2
 
 ### Patch Changes
